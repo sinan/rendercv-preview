@@ -1,0 +1,97 @@
+{
+  "name": "rendercv-preview",
+  "displayName": "RenderCV Preview",
+  "description": "Live side-by-side preview for RenderCV YAML resumes — re-renders as you type",
+  "version": "0.1.5",
+  "publisher": "sinanyasar",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sinan/rendercv-preview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sinan/rendercv-preview/issues"
+  },
+  "homepage": "https://github.com/sinan/rendercv-preview#readme",
+  "galleryBanner": {
+    "color": "#1B2430",
+    "theme": "dark"
+  },
+  "keywords": [
+    "rendercv",
+    "resume",
+    "cv",
+    "preview",
+    "typst"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rendercvPreview.open",
+        "title": "RenderCV: Open Preview to the Side",
+        "icon": "$(open-preview)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "rendercvPreview.open",
+          "when": "resourceLangId == yaml",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RenderCV Preview",
+      "properties": {
+        "rendercvPreview.rendercvPath": {
+          "type": "string",
+          "default": "rendercv",
+          "description": "Path to the rendercv executable. Leave as 'rendercv' to use PATH (falls back to ~/.local/bin/rendercv)."
+        },
+        "rendercvPreview.debounceMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 0,
+          "description": "How long to wait after the last keystroke before re-rendering."
+        },
+        "rendercvPreview.renderOn": {
+          "type": "string",
+          "enum": [
+            "type",
+            "save"
+          ],
+          "default": "type",
+          "description": "Re-render while typing (debounced) or only on save."
+        },
+        "rendercvPreview.previewPpi": {
+          "type": "number",
+          "default": 288,
+          "minimum": 72,
+          "maximum": 600,
+          "description": "Resolution of the preview images. 288 is crisp on 2x/Retina displays; 144 skips the extra compile pass and matches RenderCV's own PNG output. Displayed size is unaffected."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}

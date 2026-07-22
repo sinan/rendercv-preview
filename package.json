@@ -2,7 +2,7 @@
   "name": "rendercv-preview",
   "displayName": "RenderCV Preview",
   "description": "Live side-by-side preview for RenderCV YAML resumes — re-renders as you type",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "publisher": "sinanyasar",
   "license": "MIT",
   "icon": "media/icon.png",

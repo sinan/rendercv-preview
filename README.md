@@ -10,6 +10,8 @@ Open your CV's YAML file, click the preview icon in the editor title bar (or run
 editor. The preview re-renders a few hundred milliseconds after you stop typing —
 no need to save.
 
+![RenderCV Preview showing a YAML resume on the left and the rendered pages on the right](https://raw.githubusercontent.com/sinan/rendercv-preview/main/media/screenshot.jpg)
+
 ## Features
 
 - Debounced re-render while typing (or on save only, if you prefer)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- Added a screenshot to the README.
+
 ## 0.1.5
 
 - Renamed the PDF button to **Open PDF**, and it now copies the render to your
